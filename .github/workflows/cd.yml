@@ -42,7 +42,7 @@ permissions:
   actions: read
 
 env:
-  XCODE_VERSION: "26"
+  XCODE_VERSION: "27"
   DERIVED_DATA_PATH: ${{ github.workspace }}/app/.build/derived-data
   GITLAB_PROJECT: yashasg/knitting-gauge-reconciler
   GITLAB_PROJECT_ID: "82328092"
@@ -50,7 +50,7 @@ env:
 jobs:
   testflight:
     name: ${{ inputs.lane == 'release' && 'App Store Release' || 'TestFlight' }}
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 60
     concurrency:
       group: cd-${{ inputs.lane }}-${{ inputs.ref }}
